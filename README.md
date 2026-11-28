@@ -8,14 +8,14 @@ Landing page de uma loja de suplementos, com vitrine de produtos organizada por 
 
 O SupleFitVerse apresenta e vende suplementos para atletas, praticantes de musculação e entusiastas do fitness. O visual é escuro, com detalhes em verde neon, e o site se adapta a computador, tablet e celular. Além da interface interativa, o sistema persiste pedidos, itens, mensagens de contato e clientes em um banco de dados relacional normalizado.
 
-## Integrantes do grupo
+## Integrante do grupo
 
 | Nome |
 |---|
 | Chrislley Emylly de Oliveira Vilela |
 
 **Disciplinas:** Desenvolvimento Web para I.A. | Banco de Dados 
-**Professores:** Tiago Martins Ribeiro | Sidiney de Sousa Araujo
+**Professores:** Tiago Martins Ribeiro | Gabriel Alencar Vale 
 
 ## Funcionalidades
 
