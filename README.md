@@ -13,7 +13,6 @@ O SupleFitVerse apresenta e vende suplementos para atletas, praticantes de muscu
 | Nome |
 |---|
 | Chrislley Emylly de Oliveira Vilela |
-| Liana Raquel Silva dos Santos Costa |
 
 **Disciplinas:** Desenvolvimento Web para I.A. | Banco de Dados 
 **Professores:** Tiago Martins Ribeiro | Sidiney de Sousa Araujo

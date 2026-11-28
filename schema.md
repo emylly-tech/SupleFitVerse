@@ -4,60 +4,60 @@ Este documento apresenta a conversão do Diagrama Entidade-Relacionamento (DER) 
 
 ## 1. Estrutura das Tabelas
 
-### `cliente`
+### `clientes`
 Armazena os dados cadastrais dos clientes da plataforma.
-* **id** (PK) – `SERIAL`
-* **nome** – `VARCHAR` (NOT NULL)
-* **email** – `VARCHAR` (UNIQUE, NOT NULL)
-* **criado_em** – `TIMESTAMP` (DEFAULT CURRENT_TIMESTAMP)
+- **id** (PK) – `SERIAL`
+- **nome** – `VARCHAR(150)` (NOT NULL)
+- **email** – `VARCHAR(150)` (UNIQUE, NOT NULL)
+- **criado_em** – `TIMESTAMP` (DEFAULT NOW())
 
 ---
 
-### `pedido`
+### `pedidos`
 Registra os pedidos realizados pelos clientes.
-* **id** (PK) – `SERIAL`
-* **cliente_id** (FK → `cliente.id`) – `INTEGER` (NOT NULL)
-* **valor_total** – `NUMERIC(10,2)` (NOT NULL)
-* **status** – `VARCHAR` (NOT NULL)
-* **criado_em** – `TIMESTAMP` (DEFAULT CURRENT_TIMESTAMP)
+- **id** (PK) – `SERIAL`
+- **cliente_id** (FK → `clientes.id`) – `INTEGER` (NOT NULL)
+- **valor_total** – `NUMERIC(10,2)` (NOT NULL, CHECK >= 0)
+- **status** – `VARCHAR(50)` (NOT NULL, DEFAULT 'Simulacao')
+- **criado_em** – `TIMESTAMP` (DEFAULT NOW())
 
 ---
 
-### `produto`
+### `produtos`
 Contém o catálogo de suplementos disponíveis na loja.
-* **id** (PK) – `SERIAL`
-* **nome** – `VARCHAR` (NOT NULL)
-* **category** – `VARCHAR` (NOT NULL)
-* **price** – `NUMERIC(10,2)` (NOT NULL)
-* **image** – `TEXT`
-* **descricao** – `TEXT`
+- **id** (PK) – `INTEGER`
+- **nome** – `VARCHAR(200)` (NOT NULL)
+- **category** – `VARCHAR(50)` (NOT NULL)
+- **price** – `NUMERIC(10,2)` (NOT NULL, CHECK >= 0)
+- **image** – `TEXT`
+- **descricao** – `TEXT`
 
 ---
 
-### `item_pedido`
-Tabela associativa que resolve o relacionamento N:N entre `pedido` e `produto`.
-* **id** (PK) – `SERIAL`
-* **pedido_id** (FK → `pedido.id`) – `INTEGER` (NOT NULL)
-* **produto_id** (FK → `produto.id`) – `INTEGER` (NOT NULL)
-* **quantidade** – `INTEGER` (NOT NULL)
+### `itens_pedido`
+Tabela associativa que resolve o relacionamento N:N entre `pedidos` e `produtos`.
+- **id** (PK) – `SERIAL`
+- **pedido_id** (FK → `pedidos.id`) – `INTEGER` (NOT NULL)
+- **produto_id** (FK → `produtos.id`) – `INTEGER` (NOT NULL)
+- **quantidade** – `INTEGER` (NOT NULL, CHECK > 0)
 
 ---
 
-### `contato`
+### `contatos`
 Gerencia as mensagens enviadas pelo formulário de atendimento ("Fale Conosco").
-* **id** (PK) – `SERIAL`
-* **nome** – `VARCHAR` (NOT NULL)
-* **email** – `VARCHAR` (NOT NULL)
-* **assunto** – `VARCHAR` (NOT NULL)
-* **mensagem** – `TEXT` (NOT NULL)
-* **criado_em** – `TIMESTAMP` (DEFAULT CURRENT_TIMESTAMP)
+- **id** (PK) – `SERIAL`
+- **nome** – `VARCHAR(150)` (NOT NULL)
+- **email** – `VARCHAR(150)` (NOT NULL)
+- **assunto** – `VARCHAR(150)` (DEFAULT 'Geral')
+- **mensagem** – `TEXT` (NOT NULL)
+- **criado_em** – `TIMESTAMP` (DEFAULT NOW())
 
 ---
 
 ## 2. Resumo Notacional
 
-* `cliente (id PK, nome, email, criado_em)`
-* `pedido (id PK, cliente_id FK → cliente, valor_total, status, criado_em)`
-* `produto (id PK, nome, category, price, image, descricao)`
-* `item_pedido (id PK, pedido_id FK → pedido, produto_id FK → produto, quantidade)`
-* `contato (id PK, nome, email, assunto, mensagem, criado_em)`
+- `clientes (id PK, nome, email, criado_em)`
+- `pedidos (id PK, cliente_id FK → clientes, valor_total, status, criado_em)`
+- `produtos (id PK, nome, category, price, image, descricao)`
+- `itens_pedido (id PK, pedido_id FK → pedidos, produto_id FK → produtos, quantidade)`
+- `contatos (id PK, nome, email, assunto, mensagem, criado_em)`
