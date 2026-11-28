@@ -85,41 +85,42 @@ O site tem um assistente virtual chamado **Suplito**, que interage via API local
 
 ## Estrutura do projeto
 
-```text
 suplefitverseoficial/
-├── backend/                                # Servidor back-end em Flask (Python)
-│   ├── .env.example                        # Modelo de variáveis de ambiente
-│   ├── app.py                              # Rotas da API e conexão com o Supabase
-│   └── requirements.txt                    # Dependências Python do projeto
-├── banco/                                  # Artefatos e scripts do PostgreSQL / Supabase
-│   ├── consultas.sql                       # Consultas SQL analíticas e relatórios
-│   ├── der.png                             # Diagrama Entidade-Relacionamento (DER)
-│   ├── esquema.md                          # Esquema relacional e normalização (3FN)
-│   └── script.sql                          # Criação das tabelas, restrições e carga inicial
+├── database/                               # Artefatos e scripts do PostgreSQL / Supabase
+│   ├── 01_suplefit_schema.sql              # Criação das tabelas, restrições e carga inicial
+│   ├── 02_config_disable_rls.sql           # Desativação do RLS para testes
+│   ├── 03_resumo_clientes.sql              # Consulta de agregação de clientes
+│   ├── 04_pedidos_detalhados.sql           # Consulta relacional de pedidos
+│   ├── 05_produtos_mais_vendidos.sql       # Consulta analítica de produtos
+│   └── 06_contatos.sql                     # Consulta de mensagens de contato
 ├── static/                                 # Arquivos estáticos (assets, estilos e scripts)
 │   ├── assets/                             # Imagens dos produtos e do Suplito
 │   ├── css/
 │   │   └── style.css                       # Estilos e responsividade
 │   └── js/
 │       └── script.js                       # Lógica do front-end e integrações
-├── templates/                              # Páginas HTML do Flask
+├── templates/                              # Páginas HTML (Flask)
 │   └── index.html                          # Interface principal da aplicação
-├── .gitignore                              # Arquivos protegidos (ex: .env)
-├── PERSONA_SUPLITO_COMPLETA.md             # Documentação técnica da persona e regras da IA
-└── README.md                               # Documentação geral do projeto
+├── .env                                    # Variáveis de ambiente locais (privado)
+├── .env.example                            # Modelo de variáveis de ambiente
+├── .gitignore                              # Arquivos protegidos
+├── app.py                                  # Servidor back-end em Flask (Python)
+├── config.js                               # Configurações do front-end
+-── PERSONA_SUPLITO_COMPLETA.md             # Documentação técnica da persona e regras da IA
+├── README.md                               # Documentação geral do projeto
+├── requirements.txt                        # Dependências Python do projeto
+├── schema.md                               # Esquema relacional e normalização (3FN)
+├── schema.sql                              # Script principal consolidado
+└── vercel.json                             # Configuração de deploy para a Vercel
 
-Como executar localmente
-Banco de Dados: Execute o conteúdo de banco/script.sql no SQL Editor do seu projeto no Supabase para criar as tabelas e popular os produtos.
-
-Back-end:
+Como executar localmente (Correção do caminho do Flask)
+Como o app.py está na raiz e não dentro de uma pasta backend/, o comando para iniciar o servidor fica um pouco mais direto:
 
 Bash
-cd backend
+# Instale as dependências
 pip install -r requirements.txt
-Renomeie .env.example para .env, insira suas credenciais do Supabase (SUPABASE_URL e SUPABASE_KEY) e inicie o servidor:
 
-Bash
+# Renomeie .env.example para .env e configure suas credenciais do Supabase
+
+# Inicie o servidor Flask
 python app.py
-Inteligência Artificial (Opcional): Certifique-se de que o Ollama esteja ativo localmente com o modelo llama3 (ollama run llama3).
-
-Acesso: Abra o navegador em http://localhost:5000.
