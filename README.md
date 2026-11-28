@@ -87,11 +87,15 @@ O site tem um assistente virtual chamado **Suplito**, que interage via API local
 
 ```text
 suplefitverseoficial/
-├── database/                               # Scripts SQL do PostgreSQL / Supabase
-│   ├── 01_suplefit_schema_setup.sql        # Criação do esquema, tabelas e carga inicial
-│   ├── 02_config_disable_rls.sql           # Configuração de permissões (RLS)
-│   ├── 03_query_resumo_clientes.sql        # Relatório analítico de clientes
-│   └── 04_query_pedidos_detalhados.sql     # Relatório detalhado de pedidos com JOIN
+├── backend/                                # Servidor back-end em Flask (Python)
+│   ├── .env.example                        # Modelo de variáveis de ambiente
+│   ├── app.py                              # Rotas da API e conexão com o Supabase
+│   └── requirements.txt                    # Dependências Python do projeto
+├── banco/                                  # Artefatos e scripts do PostgreSQL / Supabase
+│   ├── consultas.sql                       # Consultas SQL analíticas e relatórios
+│   ├── der.png                             # Diagrama Entidade-Relacionamento (DER)
+│   ├── esquema.md                          # Esquema relacional e normalização (3FN)
+│   └── script.sql                          # Criação das tabelas, restrições e carga inicial
 ├── static/                                 # Arquivos estáticos (assets, estilos e scripts)
 │   ├── assets/                             # Imagens dos produtos e do Suplito
 │   ├── css/
@@ -100,9 +104,22 @@ suplefitverseoficial/
 │       └── script.js                       # Lógica do front-end e integrações
 ├── templates/                              # Páginas HTML do Flask
 │   └── index.html                          # Interface principal da aplicação
-├── .env.example                            # Exemplo de variáveis de ambiente
-├── .gitignore                              # Arquivos protegidos (ex: .env e config.js)
-├── app.py                                  # Servidor back-end em Flask
+├── .gitignore                              # Arquivos protegidos (ex: .env)
 ├── PERSONA_SUPLITO_COMPLETA.md             # Documentação técnica da persona e regras da IA
-├── README.md                               # Documentação geral do projeto
-└── requirements.txt                        # Dependências Python do projeto
+└── README.md                               # Documentação geral do projeto
+
+Como executar localmente
+Banco de Dados: Execute o conteúdo de banco/script.sql no SQL Editor do seu projeto no Supabase para criar as tabelas e popular os produtos.
+
+Back-end:
+
+Bash
+cd backend
+pip install -r requirements.txt
+Renomeie .env.example para .env, insira suas credenciais do Supabase (SUPABASE_URL e SUPABASE_KEY) e inicie o servidor:
+
+Bash
+python app.py
+Inteligência Artificial (Opcional): Certifique-se de que o Ollama esteja ativo localmente com o modelo llama3 (ollama run llama3).
+
+Acesso: Abra o navegador em http://localhost:5000.
